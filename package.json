@@ -1,0 +1,56 @@
+{
+  "name": "monity-mcp",
+  "version": "0.5.0",
+  "description": "MCP server for monity.ai — query your website monitors, checks, and extracted data from Claude Code, Claude Desktop, Cursor, or any MCP client.",
+  "mcpName": "ai.monity/monity",
+  "author": "Monity.AI Ltd (https://monity.ai)",
+  "homepage": "https://monity.ai/integrations/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamilmm21/monity-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kamilmm21/monity-mcp/issues",
+    "email": "hello@monity.ai"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "monity-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "!dist/*.test.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/index.js', 0o755)\"",
+    "test": "npm run build && node --test dist/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "monity",
+    "website-monitoring",
+    "change-detection",
+    "scraping",
+    "model-context-protocol",
+    "mcp-server",
+    "claude",
+    "uptime-monitoring",
+    "ai-agents"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
